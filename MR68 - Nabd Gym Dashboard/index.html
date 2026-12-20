@@ -2,27 +2,281 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nabd Gym - demo</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نبض — لوحة إدارة الجيم</title>
+<meta name="description" content="لوحة إدارة جيم: أعضاء نشطين، تجديدات الأسبوع، إشغال الحصص، وإيراد الشهر في شاشة واحدة.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F97316'/%3E%3Cpath d='M12 32h8l5-9 8 20 5-11h14' stroke='%23101418' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',sans-serif;background:#0a0a0a;color:#e0e0e0;min-height:100vh;display:flex;align-items:center;justify-content:center}
-.hero{text-align:center;padding:60px 40px;max-width:650px}
-.badge{display:inline-block;padding:6px 18px;border-radius:20px;font-size:0.8em;font-weight:600;background:#fbbf2422;color:#fbbf24;border:1px solid #fbbf2444;margin-bottom:28px}
-h1{font-size:2.4em;font-weight:700;color:#fff;margin-bottom:16px}
-p{color:#9a9a9a;font-size:1.1em;line-height:1.7;margin-bottom:40px}
-.status{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:12px;background:#1a1a1a;border:1px solid #2e2e2e;font-size:0.9em;color:#6b6b6b}
-.dot{width:8px;height:8px;border-radius:50%;background:#fbbf24;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+:root{
+  --bg:#0E131A; --panel:#161D26; --panel2:#1C2530; --line:#28323E; --text:#EDF1F5; --muted:#93A1B1;
+  --orange:#F97316; --lime:#A3E635; --green:#22C55E; --red:#EF4444; --blue:#3B82F6;
+  --f-display:'Cairo',sans-serif; --f-body:'Tajawal',sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f-body);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;font-family:var(--f-display);line-height:1.3;font-weight:700}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+.skip{position:absolute;inset-inline-start:-9999px;background:var(--orange);color:#0E131A;padding:.6rem 1rem;z-index:99;font-weight:700}
+.skip:focus{inset-inline-start:1rem}
+.layout{display:grid;grid-template-columns:1fr;min-height:100dvh}
+@media(min-width:1000px){.layout{grid-template-columns:240px 1fr}}
+.side{background:#0A0E13;padding:1.1rem .9rem;display:none;flex-direction:column;gap:.3rem;position:sticky;top:0;height:100dvh;border-inline-end:1px solid var(--line)}
+@media(min-width:1000px){.side{display:flex}}
+.side .brand{display:flex;align-items:center;gap:.55rem;color:#fff;font-family:var(--f-display);font-weight:800;font-size:1rem;margin-bottom:1.2rem;padding-inline:.3rem}
+.side .brand i{width:28px;height:28px;border-radius:8px;background:var(--orange);color:#0A0E13;display:grid;place-items:center;font-style:normal;font-size:.8rem}
+.side nav{display:grid;gap:.15rem}
+.side nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:.6rem;padding:.65rem .7rem;border-radius:8px;font-size:.9rem;color:#A8B6C6;min-height:44px}
+.side nav button:hover{background:#121A23;color:#fff}
+.side nav button[aria-current="page"]{background:var(--orange);color:#0A0E13;font-weight:700}
+.side .foot{margin-top:auto;font-size:.76rem;color:#6B7B8C;border-top:1px solid var(--line);padding-top:.8rem}
+.main{min-width:0;display:flex;flex-direction:column}
+.top{background:var(--panel);border-bottom:1px solid var(--line);padding:.75rem 1rem;display:flex;align-items:center;gap:.8rem;position:sticky;top:0;z-index:20}
+.top .mob{display:flex;align-items:center;gap:.5rem;font-family:var(--f-display);font-weight:700}
+@media(min-width:1000px){.top .mob{display:none}}
+.top .search{display:none;align-items:center;gap:.5rem;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:.45rem .8rem;font-size:.84rem;color:var(--muted);min-width:230px}
+@media(min-width:760px){.top .search{display:flex}}
+.top .right{margin-inline-start:auto;display:flex;align-items:center;gap:.55rem}
+.chip{font-size:.74rem;background:rgba(249,115,22,.14);color:var(--orange);border-radius:999px;padding:.28rem .65rem;font-weight:700}
+.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(140deg,#F97316,#7C2D12);color:#fff;display:grid;place-items:center;font-size:.76rem;font-weight:700}
+.content{padding:1rem;display:grid;gap:1rem;max-width:1300px;width:100%}
+@media(min-width:760px){.content{padding:1.5rem;gap:1.1rem}}
+.pagehead{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:end;justify-content:space-between}
+.pagehead h1{font-size:clamp(1.25rem,3vw,1.5rem)}
+.pagehead p{color:var(--muted);font-size:.85rem;margin-top:.15rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:.5rem 1rem;border-radius:8px;border:1px solid var(--line);background:var(--panel2);font-family:var(--f-body);font-size:.85rem;font-weight:700;cursor:pointer;color:var(--text)}
+.btn.primary{background:var(--orange);border-color:var(--orange);color:#0A0E13}
+.kpis{display:grid;gap:.7rem;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:.9rem}
+.kpi .lbl{font-size:.76rem;color:var(--muted)}
+.kpi .val{font-family:var(--f-display);font-size:1.4rem;font-weight:800;font-variant-numeric:tabular-nums;margin-top:.2rem}
+.kpi .delta{font-size:.74rem;margin-top:.25rem}
+.up{color:var(--green)} .down{color:var(--red)} .warn{color:var(--orange)}
+.grid2{display:grid;gap:1rem}
+@media(min-width:1000px){.grid2{grid-template-columns:1.3fr .7fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:1rem}
+.card h2{font-size:.95rem}
+.card .sub{font-size:.76rem;color:var(--muted);margin-top:.1rem}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.8rem}
+table{width:100%;border-collapse:collapse;font-size:.84rem}
+th,td{text-align:start;padding:.55rem .4rem;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:.72rem;color:var(--muted);font-weight:700}
+td.num{font-variant-numeric:tabular-nums}
+tr:last-child td{border:none}
+.pill{font-size:.7rem;font-weight:700;border-radius:999px;padding:.1rem .5rem}
+.p-ok{background:rgba(34,197,94,.14);color:#6EE7A8}
+.p-warn{background:rgba(249,115,22,.16);color:#FDBA74}
+.p-off{background:rgba(239,68,68,.14);color:#FCA5A5}
+.tbl-wrap{overflow-x:auto}
+.chart{display:flex;align-items:stretch;gap:.5rem;height:170px;padding-top:1.1rem}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:.35rem;text-align:center;min-width:0}
+.bwrap{position:relative;flex:1;display:flex;align-items:flex-end;border-radius:5px;background:linear-gradient(180deg,transparent,rgba(249,115,22,.06))}
+.bwrap i{display:block;width:100%;height:var(--h);background:var(--orange);border-radius:5px 5px 0 0;min-height:5px}
+.bwrap b{position:absolute;bottom:calc(var(--h) + 4px);inset-inline:0;font-size:.64rem;font-family:var(--f-display);color:var(--muted)}
+.col span{font-size:.66rem;color:var(--muted);white-space:nowrap}
+.bars{display:grid;gap:.65rem}
+.bars .row{display:grid;gap:.25rem}
+.bars .who{display:flex;justify-content:space-between;font-size:.82rem}
+.bars .who span{color:var(--muted);font-variant-numeric:tabular-nums}
+.track{height:7px;background:var(--panel2);border-radius:999px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--orange);border-radius:999px}
+.track.g i{background:var(--green)}
+.list{display:grid;gap:.5rem}
+.appt{display:grid;gap:.4rem;padding:.65rem;border:1px solid var(--line);border-radius:9px;grid-template-columns:auto 1fr auto;align-items:center;background:var(--panel2)}
+.appt time{font-family:var(--f-display);font-variant-numeric:tabular-nums;font-size:.8rem;font-weight:700;color:var(--orange);background:rgba(249,115,22,.12);border-radius:6px;padding:.25rem .45rem}
+.appt .who b{display:block;font-size:.86rem}
+.appt .who span{font-size:.74rem;color:var(--muted)}
+.view{display:none}
+.view.on{display:grid;gap:1rem}
+.mobnav{position:sticky;bottom:0;background:var(--panel);border-top:1px solid var(--line);display:flex;gap:.1rem;padding:.4rem .25rem;z-index:30;overflow:hidden}
+@media(min-width:1000px){.mobnav{display:none}}
+.mobnav button{all:unset;cursor:pointer;font-size:.64rem;color:var(--muted);display:grid;justify-items:center;gap:.1rem;padding:.35rem .1rem;flex:1 1 0;min-width:0;min-height:44px;text-align:center}
+.mobnav button[aria-current="page"]{color:var(--orange);font-weight:700}
+.note{font-size:.79rem;color:var(--muted);background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.18);border-radius:9px;padding:.65rem .85rem}
+footer{padding:1.2rem;font-size:.74rem;color:var(--muted);text-align:center}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 </style>
 </head>
 <body>
-<div class="hero">
-<div class="badge">رياضة</div>
-<h1>Nabd Gym</h1>
-<p>نبض جيم اشتراكات ومدربين</p>
-<div class="status"><span class="dot"></span> Coming Soon</div>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<div class="layout">
+  <aside class="side">
+    <div class="brand"><i>ن</i> نبض · الجيم</div>
+    <nav aria-label="التنقل الرئيسي">
+      <button data-go="overview" aria-current="page">◧ نظرة عامة</button>
+      <button data-go="members">☺ الأعضاء</button>
+      <button data-go="classes">◷ الحصص</button>
+      <button data-go="team">▮ المدربين</button>
+      <button data-go="reports">▤ التقارير</button>
+    </nav>
+    <div class="foot">فرع مصر الجديدة<br>وردية النهاردة 7 ص — 11 م</div>
+  </aside>
+
+  <div class="main" id="main">
+    <div class="top">
+      <div class="mob"><span class="avatar" style="width:26px;height:26px;font-size:.66rem">ن</span> نبض</div>
+      <div class="search">⌕ ابحث بعضو أو رقم موبايل</div>
+      <div class="right"><span class="chip">وردية النهاردة</span><span class="avatar">أس</span></div>
+    </div>
+
+    <div class="content">
+      <section class="view on" id="v-overview">
+        <div class="pagehead">
+          <div><h1>نظرة عامة</h1><p>السبت 20 ديسمبر · فرع مصر الجديدة</p></div>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn">تصدير</button><button class="btn primary" data-go="members">+ عضو جديد</button></div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="lbl">إيراد الشهر</div><div class="val">186,400 <span style="font-size:.75rem;font-weight:400">ج.م</span></div><div class="delta up">▲ 9% عن نوفمبر</div></div>
+          <div class="kpi"><div class="lbl">أعضاء نشطين</div><div class="val">412</div><div class="delta up">▲ 14 عضو</div></div>
+          <div class="kpi"><div class="lbl">داخل الجيم الآن</div><div class="val">37</div><div class="delta warn">ذروة متوقعة 8:00 م</div></div>
+          <div class="kpi"><div class="lbl">تجديدات خلال 7 أيام</div><div class="val">28</div><div class="delta down">9 منهم مش حضروا 3 أسابيع</div></div>
+        </div>
+        <div class="grid2">
+          <div class="card">
+            <div class="cardhead"><div><h2>إيراد آخر 7 أيام</h2><div class="sub">الإجمالي 44,300 ج.م · متوسط 6,328 ج.م</div></div><span class="chip">بالجنيه</span></div>
+            <div class="chart" role="img" aria-label="إيراد الأسبوع: أحد 5800، اتنين 5100، تلات 6400، أربع 6700، خميس 8200، جمعة 4300، سبت 7800">
+              <div class="col"><div class="bwrap" style="--h:71%"><i></i><b>5.8</b></div><span>أحد</span></div>
+              <div class="col"><div class="bwrap" style="--h:62%"><i></i><b>5.1</b></div><span>اتنين</span></div>
+              <div class="col"><div class="bwrap" style="--h:78%"><i></i><b>6.4</b></div><span>تلات</span></div>
+              <div class="col"><div class="bwrap" style="--h:82%"><i></i><b>6.7</b></div><span>أربع</span></div>
+              <div class="col"><div class="bwrap" style="--h:100%"><i></i><b>8.2</b></div><span>خميس</span></div>
+              <div class="col"><div class="bwrap" style="--h:52%"><i></i><b>4.3</b></div><span>جمعة</span></div>
+              <div class="col"><div class="bwrap" style="--h:95%"><i></i><b>7.8</b></div><span>سبت</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="cardhead"><div><h2>إشغال الحصص</h2><div class="sub">النهاردة</div></div></div>
+            <div class="bars">
+              <div class="row"><div class="who"><b>HIIT · 6:00 م</b><span>12/12</span></div><div class="track g"><i style="width:100%"></i></div></div>
+              <div class="row"><div class="who"><b>بوكس · 7:00 م</b><span>9/10</span></div><div class="track"><i style="width:90%"></i></div></div>
+              <div class="row"><div class="who"><b>بيلاتس · 8:00 م</b><span>6/8</span></div><div class="track"><i style="width:75%"></i></div></div>
+              <div class="row"><div class="who"><b>أوزان · 9:00 م</b><span>2/6</span></div><div class="track"><i style="width:33%"></i></div></div>
+            </div>
+            <p class="note" style="margin-top:.9rem">أوزان 9:00 فاضي — ينفع تفتحه للحضور الحر أو تحوّل عليه أعضاء البيلاتس.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="cardhead"><div><h2>الجاي النهاردة</h2><div class="sub">4 حصص قدامك</div></div><button class="btn" data-go="classes">كل الحصص</button></div>
+          <div class="list">
+            <div class="appt"><time>6:00</time><div class="who"><b>HIIT</b><span>أحمد سمير · 12 حاضر</span></div><span class="pill p-ok">مكتملة</span></div>
+            <div class="appt"><time>7:00</time><div class="who"><b>بوكس</b><span>كريم عبد العال · 9 مسجلين</span></div><span class="pill p-ok">مؤكدة</span></div>
+            <div class="appt"><time>8:00</time><div class="who"><b>بيلاتس</b><span>هدى مصطفى · 6 مسجلين</span></div><span class="pill p-ok">مؤكدة</span></div>
+            <div class="appt"><time>9:00</time><div class="who"><b>أوزان</b><span>أحمد سمير · 2 مسجلين</span></div><span class="pill p-warn">أقل من الحد</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="v-members">
+        <div class="pagehead"><div><h1>الأعضاء</h1><p>412 عضو نشط · 28 تجديد خلال 7 أيام</p></div><button class="btn primary">+ عضو جديد</button></div>
+        <div class="card">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>العضو</th><th>الباقة</th><th>ينتهي</th><th>آخر حضور</th><th>الحالة</th></tr></thead>
+              <tbody>
+                <tr><td>كريم مصطفى</td><td>غير محدود</td><td class="num">23 ديسمبر</td><td class="num">أمس</td><td><span class="pill p-warn">ينتهي</span></td></tr>
+                <tr><td>نورهان سيد</td><td>3 شهور</td><td class="num">14 فبراير</td><td class="num">اليوم</td><td><span class="pill p-ok">نشط</span></td></tr>
+                <tr><td>أيمن رجب</td><td>8 حصص</td><td class="num">2 ديسمبر</td><td class="num">19 يوم</td><td><span class="pill p-off">متأخر</span></td></tr>
+                <tr><td>سلمى فهمي</td><td>غير محدود</td><td class="num">7 يناير</td><td class="num">اليوم</td><td><span class="pill p-ok">نشط</span></td></tr>
+                <tr><td>محمد الشريف</td><td>8 حصص</td><td class="num">28 ديسمبر</td><td class="num">24 يوم</td><td><span class="pill p-warn">مش بيجي</span></td></tr>
+                <tr><td>هدير عاطف</td><td>3 شهور</td><td class="num">3 مارس</td><td class="num">أمس</td><td><span class="pill p-ok">نشط</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="note">14 عضو عدّى عليهم 21 يوم من غير حضور. النظام جهّز رسالة متابعة لكل واحد باسمه وباقة تجديد مقترحة.</p>
+      </section>
+
+      <section class="view" id="v-classes">
+        <div class="pagehead"><div><h1>الحصص</h1><p>28 حصة أسبوعيًا · 4 أنواع</p></div><button class="btn primary">+ حصة</button></div>
+        <div class="kpis">
+          <div class="kpi"><div class="lbl">حضور الأسبوع</div><div class="val">261</div><div class="delta up">▲ 18 عن الأسبوع اللي فات</div></div>
+          <div class="kpi"><div class="lbl">نسبة الإلغاء</div><div class="val">6.4%</div><div class="delta up">▼ 1.2%</div></div>
+          <div class="kpi"><div class="lbl">متوسط الإشغال</div><div class="val">78%</div><div class="delta">من 288 مكان</div></div>
+          <div class="kpi"><div class="lbl">أعلى حصة</div><div class="val">HIIT</div><div class="delta">12/12 كل مرة</div></div>
+        </div>
+        <div class="card">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>الحصة</th><th>اليوم</th><th>الوقت</th><th>المدرب</th><th>مسجلين</th><th>السعة</th></tr></thead>
+              <tbody>
+                <tr><td>HIIT</td><td>السبت</td><td class="num">7:00 ص</td><td>أحمد سمير</td><td class="num">11</td><td class="num">12</td></tr>
+                <tr><td>بيلاتس</td><td>السبت</td><td class="num">10:00 ص</td><td>هدى مصطفى</td><td class="num">8</td><td class="num">8</td></tr>
+                <tr><td>بوكس</td><td>الأحد</td><td class="num">7:00 م</td><td>كريم عبد العال</td><td class="num">7</td><td class="num">10</td></tr>
+                <tr><td>أوزان</td><td>الاتنين</td><td class="num">5:00 م</td><td>أحمد سمير</td><td class="num">4</td><td class="num">6</td></tr>
+                <tr><td>HIIT</td><td>الخميس</td><td class="num">6:00 م</td><td>أحمد سمير</td><td class="num">12</td><td class="num">12</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="v-team">
+        <div class="pagehead"><div><h1>المدربين</h1><p>6 مدربين · 4 تخصصات</p></div></div>
+        <div class="card">
+          <div class="bars">
+            <div class="row"><div class="who"><b>أحمد سمير · HIIT وأوزان</b><span>19 ساعة أسبوعيًا</span></div><div class="track"><i style="width:95%"></i></div></div>
+            <div class="row"><div class="who"><b>هدى مصطفى · بيلاتس</b><span>12 ساعة</span></div><div class="track"><i style="width:64%"></i></div></div>
+            <div class="row"><div class="who"><b>كريم عبد العال · بوكس</b><span>10 ساعات</span></div><div class="track g"><i style="width:52%"></i></div></div>
+            <div class="row"><div class="who"><b>مي رضا · تغذية</b><span>6 ساعات</span></div><div class="track g"><i style="width:31%"></i></div></div>
+          </div>
+        </div>
+        <p class="note">كريم ومي عندهم ساعات فاضية — ينفع نضيف حصة بوكس مسائية أو استشارات تغذية يوم السبت.</p>
+      </section>
+
+      <section class="view" id="v-reports">
+        <div class="pagehead"><div><h1>التقارير</h1><p>ديسمبر · حتى 20</p></div></div>
+        <div class="kpis">
+          <div class="kpi"><div class="lbl">إيراد الشهر</div><div class="val">186,400</div><div class="delta up">▲ 9%</div></div>
+          <div class="kpi"><div class="lbl">اشتراكات جديدة</div><div class="val">34</div><div class="delta">من 61 استفسار</div></div>
+          <div class="kpi"><div class="lbl">نسبة التجديد</div><div class="val">82%</div><div class="delta up">▲ 4%</div></div>
+          <div class="kpi"><div class="lbl">متوسط عمر العضو</div><div class="val">7.4 شهر</div><div class="delta">آخر 12 شهر</div></div>
+        </div>
+        <div class="card">
+          <h2 style="margin-bottom:.6rem">توزيع الإيراد بالباقة</h2>
+          <div class="tbl-wrap">
+            <table><thead><tr><th>الباقة</th><th>مشتركين</th><th>الإيراد</th><th>نسبة</th></tr></thead>
+            <tbody>
+              <tr><td>غير محدود</td><td class="num">188</td><td class="num">94,400</td><td class="num">50.6%</td></tr>
+              <tr><td>3 شهور</td><td class="num">96</td><td class="num">52,800</td><td class="num">28.3%</td></tr>
+              <tr><td>8 حصص</td><td class="num">104</td><td class="num">31,200</td><td class="num">16.7%</td></tr>
+              <tr><td>حصص فردية</td><td class="num">24</td><td class="num">8,000</td><td class="num">4.4%</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <nav class="mobnav" aria-label="تنقل الموبايل">
+      <button data-go="overview" aria-current="page">◧<span>نظرة</span></button>
+      <button data-go="members">☺<span>أعضاء</span></button>
+      <button data-go="classes">◷<span>حصص</span></button>
+      <button data-go="team">▮<span>مدربين</span></button>
+      <button data-go="reports">▤<span>تقارير</span></button>
+    </nav>
+    <footer>نموذج توضيحي من Nexora · بيانات تجريبية للعرض</footer>
+  </div>
 </div>
+
+<script>
+(function(){
+  var views={overview:'v-overview',members:'v-members',classes:'v-classes',team:'v-team',reports:'v-reports'};
+  function go(key){
+    Object.keys(views).forEach(function(k){
+      var el=document.getElementById(views[k]);
+      if(el) el.classList.toggle('on',k===key);
+    });
+    document.querySelectorAll('[data-go]').forEach(function(b){
+      if(b.closest('.mobnav')||b.closest('.side nav')) b.setAttribute('aria-current', b.dataset.go===key?'page':'false');
+    });
+    window.scrollTo({top:0,behavior:'auto'});
+    var h=document.getElementById('v-'+key).querySelector('h1'); if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}
+  }
+  document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go);});});
+})();
+</script>
 </body>
 </html>
