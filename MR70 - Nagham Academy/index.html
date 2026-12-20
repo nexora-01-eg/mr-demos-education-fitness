@@ -46,10 +46,10 @@ nav ul a:hover{color:var(--red)}
 .hero p{color:var(--muted);margin-top:1rem;font-size:1rem;max-width:44ch}
 .hero .acts{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
 .hero .micro{font-size:.8rem;color:var(--muted);margin-top:.7rem}
-.keys{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;background:var(--ink);border-radius:12px;padding:10px;box-shadow:0 20px 44px rgba(34,28,23,.22)}
-.key{aspect-ratio:1/2.6;background:#FFFDF8;border-radius:0 0 6px 6px;position:relative}
-.key.blk{background:var(--ink);border-radius:0 0 4px 4px;height:60%;z-index:2;box-shadow:0 2px 0 #3a312a}
-.key.on{background:linear-gradient(180deg,#F6D9A6,#E8B66A)}
+.keys{position:relative;display:flex;gap:3px;background:var(--ink);border-radius:12px;padding:10px;box-shadow:0 20px 44px rgba(34,28,23,.22)}
+.keys .white{flex:1 1 0;aspect-ratio:1/2.8;background:#FFFDF8;border-radius:0 0 6px 6px}
+.keys .white.on{background:linear-gradient(180deg,#FBE9C4,#E8B66A)}
+.keys .bk{position:absolute;top:10px;width:8.5%;height:50%;background:#151110;border-radius:0 0 4px 4px;z-index:2;box-shadow:0 3px 0 #3A312A}
 section{padding:clamp(2.4rem,6vw,4.2rem) 0}
 .head{max-width:660px;margin-bottom:2rem}
 .head h2{font-size:clamp(1.7rem,4vw,2.3rem)}
@@ -138,7 +138,8 @@ footer b{color:var(--ink)}
         <p class="micro">حصة تجريبية 100 ج.م · تُخصم من الاشتراك · آلات متاحة في الأكاديمية</p>
       </div>
       <div class="keys" data-reveal aria-hidden="true">
-        <div class="key"></div><div class="key blk"></div><div class="key on"></div><div class="key blk"></div><div class="key"></div><div class="key blk"></div><div class="key"></div>
+        <div class="white"></div><div class="white"></div><div class="white on"></div><div class="white"></div><div class="white"></div><div class="white"></div><div class="white"></div>
+        <span class="bk" style="inset-inline-start:12.6%"></span><span class="bk" style="inset-inline-start:26.9%"></span><span class="bk" style="inset-inline-start:55.5%"></span><span class="bk" style="inset-inline-start:69.8%"></span><span class="bk" style="inset-inline-start:84.1%"></span>
       </div>
     </div>
   </section>
