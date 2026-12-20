@@ -1,28 +1,65 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Coach App - demo</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ديموهات تعليم ولياقة | 9 موقع جاهز للعرض</title>
+<meta name="description" content="منصات تعليمية وسناتر وجيمات — بحجز واشتراكات. 9 موقع كامل عربي RTL — كل فولدر موقع مستقل بلينك شغال.">
+<meta name="theme-color" content="#0c0c0e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',sans-serif;background:#0a0a0a;color:#e0e0e0;min-height:100vh;display:flex;align-items:center;justify-content:center}
-.hero{text-align:center;padding:60px 40px;max-width:650px}
-.badge{display:inline-block;padding:6px 18px;border-radius:20px;font-size:0.8em;font-weight:600;background:#fbbf2422;color:#fbbf24;border:1px solid #fbbf2444;margin-bottom:28px}
-h1{font-size:2.4em;font-weight:700;color:#fff;margin-bottom:16px}
-p{color:#9a9a9a;font-size:1.1em;line-height:1.7;margin-bottom:40px}
-.status{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:12px;background:#1a1a1a;border:1px solid #2e2e2e;font-size:0.9em;color:#6b6b6b}
-.dot{width:8px;height:8px;border-radius:50%;background:#fbbf24;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+:root{--bg:#0c0c0e;--surface:#141417;--line:#26262b;--cream:#f4efe4;--dim:#a49f94;--gold:#c8a86a;--gold-soft:#1f1a12}
+body{background:var(--bg);color:var(--cream);font-family:'Cairo',system-ui,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,calc(100% - 2.4rem));margin-inline:auto}
+header{padding-block:clamp(2.6rem,6vw,4.6rem) 2rem;border-block-end:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.7rem;font-family:'Alexandria',sans-serif;font-weight:700;font-size:1.05rem}
+.brand .mark{width:36px;height:36px;border-radius:10px;background:var(--gold);color:#151009;display:grid;place-items:center;font-size:1rem}
+h1{font-family:'Alexandria',sans-serif;font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.3;margin-block-start:1.6rem;max-width:24ch}
+.sub{color:var(--dim);margin-block-start:1rem;max-width:60ch}
+.meta{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;margin-block-start:1.6rem;font-size:.86rem;color:var(--dim)}
+.meta b{color:var(--cream)}
+.tools{display:flex;flex-wrap:wrap;gap:.7rem;margin-block-start:1.8rem;align-items:center}
+input[type=search]{background:var(--surface);border:1px solid var(--line);color:var(--cream);border-radius:10px;padding:.75rem 1rem;font:inherit;font-size:.92rem;min-width:min(320px,100%)}
+input[type=search]:focus{outline:none;border-color:var(--gold)}
+.pill{font-size:.8rem;color:var(--dim);border:1px solid var(--line);border-radius:99px;padding:.35rem .8rem}
+h2.grp{font-family:'Alexandria',sans-serif;font-size:1.15rem;margin-block:2.4rem .2rem;display:flex;align-items:center;gap:.7rem}
+h2.grp span{font-family:'Cairo',sans-serif;font-size:.78rem;color:var(--dim);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-block-start:1.1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.4rem;transition:border-color .18s ease,transform .18s ease}
+.card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.card .num{font-family:'Alexandria',sans-serif;font-size:.72rem;color:var(--gold);letter-spacing:0}
+.card .nm{font-family:'Alexandria',sans-serif;font-size:1rem;line-height:1.45}
+.card .ds{font-size:.85rem;color:var(--dim);flex:1}
+.card .go{font-size:.82rem;color:var(--gold);margin-block-start:.5rem}
+.empty{display:none;color:var(--dim);padding-block:2rem;font-size:.9rem}
+footer{border-block-start:1px solid var(--line);margin-block-start:3rem;padding-block:1.8rem;font-size:.82rem;color:var(--dim);display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;justify-content:space-between}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}h1{font-size:1.7rem}.wrap{width:calc(100% - 1.6rem)}}
 </style>
 </head>
 <body>
-<div class="hero">
-<div class="badge">رياضة</div>
-<h1>Coach App</h1>
-<p>تطبيق تدريب رياضي</p>
-<div class="status"><span class="dot"></span> Coming Soon</div>
-</div>
+<header><div class="wrap">
+<div class="brand"><span class="mark">E</span><span>ديموهات تعليم ولياقة</span></div>
+<h1>9 موقع كامل… كل واحد بلينكه</h1>
+<p class="sub">منصات تعليمية وسناتر وجيمات — بحجز واشتراكات. اضغط على أي كارت وهيفتح الموقع الحقيقي على GitHub Pages.</p>
+<div class="meta"><span><b>9</b> موقع</span><span>عربي RTL</span><span>موبايل + ديسكتوب</span><span>Nexora</span></div>
+<div class="tools"><input id="q" type="search" placeholder="ابحث باسم الديمو أو المجال"><span class="pill">العدد الإجمالي: 9</span></div>
+</div></header>
+<main class="wrap">
+<h2 class="grp">تعليم وتدريب <span>5</span></h2><div class="grid"><a class="card" href="https://nexora-01-eg.github.io/mr-demos-education-fitness/MR27%20-%20Dorosi%20Tutor%20Manager/" data-s="Dorosi Tutor Manager دروسي: نظام للمدرّس الخاص لإدارة المجموعات والحضور والأقساط، مع تقرير شهري لولي الأمر وتذكير تلقائي."><span class="num">MR27</span><span class="nm">Dorosi Tutor Manager</span><span class="ds">دروسي: نظام للمدرّس الخاص لإدارة المجموعات والحضور والأقساط، مع تقرير شهري لولي الأمر وتذكير تلقائي.</span><span class="go">افتح الموقع ←</span></a><a class="card" href="https://nexora-01-eg.github.io/mr-demos-education-fitness/MR50%20-%20Loghaty%20Language%20Institute/" data-s="Loghaty Language Institute معهد لغاتي: كورسات إنجليزي وألماني وفرنساوي بمستويات CEFR، مجموعات صغيرة، ومواعيد صباحية ومسائية. اختبار…"><span class="num">MR50</span><span class="nm">Loghaty Language Institute</span><span class="ds">معهد لغاتي: كورسات إنجليزي وألماني وفرنساوي بمستويات CEFR، مجموعات صغيرة، ومواعيد صباحية ومسائية. اختبار…</span><span class="go">افتح الموقع ←</span></a><a class="card" href="https://nexora-01-eg.github.io/mr-demos-education-fitness/MR52%20-%20Manhaj%20Elearning%20Platform/" data-s="Manhaj Elearning Platform منهج: منصة تعليم أونلاين بمسارات مرتبة، كورسات بأسعار بالجنيه، واختبارات بعد كل وحدة. شهادة عند إكمال المسار."><span class="num">MR52</span><span class="nm">Manhaj Elearning Platform</span><span class="ds">منهج: منصة تعليم أونلاين بمسارات مرتبة، كورسات بأسعار بالجنيه، واختبارات بعد كل وحدة. شهادة عند إكمال المسار.</span><span class="go">افتح الموقع ←</span></a><a class="card" href="https://nexora-01-eg.github.io/mr-demos-education-fitness/MR70%20-%20Nagham%20Academy/" data-s="Nagham Academy أكاديمية نغم: دروس بيانو وجيتار وعود وإيقاع وغناء في القاهرة. حصص فردية، مدرّسين متخصصين، وحفل نهاية كل ترم."><span class="num">MR70</span><span class="nm">Nagham Academy</span><span class="ds">أكاديمية نغم: دروس بيانو وجيتار وعود وإيقاع وغناء في القاهرة. حصص فردية، مدرّسين متخصصين، وحفل نهاية كل ترم.</span><span class="go">افتح الموقع ←</span></a><a class="card" href="https://nexora-01-eg.github.io/mr-demos-education-fitness/MR76%20-%20Nuboogh%20Tutor%20App/" data-s="Nuboogh Tutor App نبوغ: تطبيق دروس خصوصية بيدور على مدرّس حسب المادة والمستوى، ويحجز الحصة ويدفع من التطبيق، مع تقرير لولي…"><span class="num">MR76</span><span class="nm">Nuboogh Tutor App</span><span class="ds">نبوغ: تطبيق دروس خصوصية بيدور على مدرّس حسب المادة والمستوى، ويحجز الحصة ويدفع من التطبيق، مع تقرير لولي…</span><span class="go">افتح الموقع ←</span></a></div><h2 class="grp">لياقة ورياضة <span>4</span></h2><div class="grid"><a class="card" href="https://nexora-01-eg.github.io/mr-demos-education-fitness/MR43%20-%20Iron%20Coach%20Gym%20Manager/" data-s="Iron Coach Gym Manager Iron Coach: اشتراكات الأعضاء، تجديدات قبل الانتهاء، حضور بالباركود، وحصص المدربين"><span class="num">MR43</span><span class="nm">Iron Coach Gym Manager</span><span class="ds">Iron Coach: اشتراكات الأعضاء، تجديدات قبل الانتهاء، حضور بالباركود، وحصص المدربين</span><span class="go">افتح الموقع ←</span></a><a class="card" href="https://nexora-01-eg.github.io/mr-demos-education-fitness/MR67%20-%20Nabd%20Fitness/" data-s="Nabd Fitness نبض: جيم وحصص جماعية في مصر الجديدة. جدول حصص أسبوعي، مدربين متخصصين، وباقات شهرية بالجنيه مع تجربة أول حصة."><span class="num">MR67</span><span class="nm">Nabd Fitness</span><span class="ds">نبض: جيم وحصص جماعية في مصر الجديدة. جدول حصص أسبوعي، مدربين متخصصين، وباقات شهرية بالجنيه مع تجربة أول حصة.</span><span class="go">افتح الموقع ←</span></a><a class="card" href="https://nexora-01-eg.github.io/mr-demos-education-fitness/MR68%20-%20Nabd%20Gym%20Dashboard/" data-s="Nabd Gym Dashboard لوحة إدارة جيم: أعضاء نشطين، تجديدات الأسبوع، إشغال الحصص، وإيراد الشهر في شاشة واحدة."><span class="num">MR68</span><span class="nm">Nabd Gym Dashboard</span><span class="ds">لوحة إدارة جيم: أعضاء نشطين، تجديدات الأسبوع، إشغال الحصص، وإيراد الشهر في شاشة واحدة.</span><span class="go">افتح الموقع ←</span></a><a class="card" href="https://nexora-01-eg.github.io/mr-demos-education-fitness/MR69%20-%20Nadi%20Fit/" data-s="Nadi Fit نادي فِت: استوديو حصص جماعية في المعادي. جدول أسبوعي، باقات بالجنيه، ساعات مخصصة للسيدات، وحصة تجريبية مجانية."><span class="num">MR69</span><span class="nm">Nadi Fit</span><span class="ds">نادي فِت: استوديو حصص جماعية في المعادي. جدول أسبوعي، باقات بالجنيه، ساعات مخصصة للسيدات، وحصة تجريبية مجانية.</span><span class="go">افتح الموقع ←</span></a></div>
+<p class="empty" id="empty">مفيش نتائج بالاسم ده.</p>
+</main>
+<footer class="wrap"><span>© 2026 ديموهات تعليم ولياقة — كل الحقوق محفوظة.</span><span>صفحة عرض توضيحية — تصميم Nexora</span></footer>
+<script>
+(function(){var q=document.getElementById('q'),cards=[].slice.call(document.querySelectorAll('.card')),empty=document.getElementById('empty');
+q.addEventListener('input',function(){var v=q.value.trim();var shown=0;
+cards.forEach(function(c){var hit=!v||c.dataset.s.indexOf(v)>-1;c.style.display=hit?'':'none';if(hit)shown++;});
+document.querySelectorAll('h2.grp').forEach(function(h){var g=h.nextElementSibling,any=[].slice.call(g.children).some(function(c){return c.style.display!=='none'});h.style.display=any?'':'none';});
+empty.style.display=shown?'none':'block';});})();
+</script>
 </body>
 </html>
