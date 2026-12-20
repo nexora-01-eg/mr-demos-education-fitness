@@ -2,27 +2,274 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nuboogh Tutor - demo</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نبوغ — تطبيق دروس يربط الطالب والمدرّس</title>
+<meta name="description" content="نبوغ: تطبيق دروس خصوصية بيدور على مدرّس حسب المادة والمستوى، ويحجز الحصة ويدفع من التطبيق، مع تقرير لولي الأمر.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234F46E5'/%3E%3Cpath d='M20 24l12-6 12 6-12 6-12-6zm0 8l12 6 12-6' stroke='%23A7F3D0' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700&family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',sans-serif;background:#0a0a0a;color:#e0e0e0;min-height:100vh;display:flex;align-items:center;justify-content:center}
-.hero{text-align:center;padding:60px 40px;max-width:650px}
-.badge{display:inline-block;padding:6px 18px;border-radius:20px;font-size:0.8em;font-weight:600;background:#14b8a622;color:#14b8a6;border:1px solid #14b8a644;margin-bottom:28px}
-h1{font-size:2.4em;font-weight:700;color:#fff;margin-bottom:16px}
-p{color:#9a9a9a;font-size:1.1em;line-height:1.7;margin-bottom:40px}
-.status{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:12px;background:#1a1a1a;border:1px solid #2e2e2e;font-size:0.9em;color:#6b6b6b}
-.dot{width:8px;height:8px;border-radius:50%;background:#fbbf24;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+:root{
+  --bg:#F8F8FF; --ink:#171435; --muted:#645F86; --indigo:#4F46E5; --indigo-2:#3F37C9;
+  --mint:#A7F3D0; --mint-2:#10B981; --line:#E4E2F5; --white:#fff; --soft:#EEEDFB;
+  --f-display:'Rubik',sans-serif; --f-body:'Almarai',sans-serif; --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;font-family:var(--f-display);line-height:1.22;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0;text-wrap:pretty}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(100% - 2.2rem,1120px);margin-inline:auto}
+.skip{position:absolute;inset-inline-start:-9999px;background:var(--indigo);color:#fff;padding:.7rem 1.1rem;z-index:99}
+.skip:focus{inset-inline-start:1rem}
+header{position:sticky;top:0;z-index:40;background:rgba(248,248,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:1.2rem;min-height:66px}
+.logo{display:flex;align-items:center;gap:.5rem;font-family:var(--f-display);font-weight:700;font-size:1.15rem}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--indigo);color:var(--mint);display:grid;place-items:center;font-style:normal;font-size:.85rem}
+nav ul{display:none;gap:1.4rem;list-style:none;margin:0;padding:0;font-size:.92rem;color:var(--muted)}
+nav ul a:hover{color:var(--indigo)}
+.bar .right{margin-inline-start:auto;display:flex;gap:.5rem;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.6rem 1.2rem;border-radius:12px;font-weight:700;font-size:.9rem;border:1px solid transparent;cursor:pointer;font-family:var(--f-body)}
+.btn.primary{background:var(--indigo);color:#fff}
+.btn.primary:hover{background:var(--indigo-2)}
+.btn.line{border-color:var(--line);color:var(--ink);background:#fff}
+@media(min-width:900px){nav ul{display:flex}}
+.hero{padding:clamp(2.2rem,6vw,4.2rem) 0 2.4rem;background:
+  radial-gradient(60% 50% at 85% 0%,rgba(79,70,229,.12),transparent 60%),
+  radial-gradient(40% 40% at 10% 20%,rgba(16,185,129,.10),transparent 65%)}
+.hero-grid{display:grid;gap:2.4rem;align-items:center}
+@media(min-width:960px){.hero-grid{grid-template-columns:1fr 380px;gap:3rem}}
+.badge{display:inline-flex;gap:.4rem;align-items:center;font-size:.78rem;font-weight:700;color:var(--indigo);background:#E7E6FB;border-radius:999px;padding:.3rem .8rem;margin-bottom:1.1rem}
+.hero h1{font-size:clamp(2rem,4.8vw,3.1rem);font-weight:700}
+.hero h1 span{color:var(--indigo)}
+.hero p{color:var(--muted);margin-top:1rem;font-size:1rem;max-width:44ch}
+.hero .acts{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.hero .micro{font-size:.8rem;color:var(--muted);margin-top:.7rem}
+.phone{width:min(100%,370px);margin-inline:auto;background:#141130;border-radius:34px;padding:10px;box-shadow:0 26px 60px rgba(23,20,53,.28)}
+.screen{background:var(--bg);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;height:590px}
+.scr-head{background:linear-gradient(150deg,#4F46E5,#312A9E);color:#fff;padding:1rem 1rem 1.2rem;border-radius:0 0 18px 18px}
+.scr-head .sm{font-size:.7rem;opacity:.8}
+.scr-head h4{font-family:var(--f-display);font-size:1.05rem;margin-top:.2rem}
+.scr-head .card{background:rgba(255,255,255,.14);border-radius:12px;padding:.6rem .8rem;margin-top:.8rem;display:flex;justify-content:space-between;align-items:center;font-size:.76rem}
+.scr-head .card b{display:block;font-family:var(--f-display);font-size:1rem}
+.scr-body{padding:.8rem;display:grid;gap:.5rem;overflow-y:auto}
+.tutor{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.6rem .7rem;display:flex;align-items:center;gap:.6rem;font-size:.78rem}
+.tutor .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(140deg,#4F46E5,#10B981);color:#fff;display:grid;place-items:center;font-size:.72rem;font-weight:700;flex:none}
+.tutor b{display:block;font-size:.82rem}
+.tutor span{color:var(--muted);font-size:.72rem}
+.tutor em{margin-inline-start:auto;font-style:normal;font-weight:700;color:var(--indigo);font-size:.78rem;white-space:nowrap}
+.tabbar{display:flex;justify-content:space-around;padding:.6rem;border-top:1px solid var(--line);background:#fff;font-size:.66rem;color:var(--muted)}
+.tabbar span{display:grid;justify-items:center;gap:.1rem}
+.tabbar span.on{color:var(--indigo);font-weight:700}
+section{padding:clamp(2.4rem,6vw,4.2rem) 0}
+.head{text-align:center;max-width:640px;margin:0 auto 2.2rem}
+.head h2{font-size:clamp(1.6rem,3.8vw,2.25rem)}
+.head p{color:var(--muted);margin-top:.6rem;font-size:.95rem}
+.grid3{display:grid;gap:1rem;grid-template-columns:1fr}
+@media(min-width:800px){.grid3{grid-template-columns:repeat(3,1fr)}}
+.feat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.4rem}
+.feat .ic{width:40px;height:40px;border-radius:11px;background:var(--soft);color:var(--indigo);display:grid;place-items:center;font-weight:700;margin-bottom:.7rem}
+.feat h3{font-size:1rem;margin-bottom:.3rem}
+.feat p{color:var(--muted);font-size:.89rem}
+.roles{display:grid;gap:1rem;grid-template-columns:1fr}
+@media(min-width:800px){.roles{grid-template-columns:repeat(3,1fr)}}
+.role{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.4rem;display:flex;flex-direction:column;gap:.6rem}
+.role h3{font-size:1.02rem}
+.role ul{margin:0;padding-inline-start:1.05rem;font-size:.87rem;color:var(--muted);display:grid;gap:.35rem}
+.role .tag{font-size:.7rem;font-weight:700;color:var(--mint-2);background:#E6F8F1;border-radius:999px;padding:.15rem .55rem;align-self:start}
+.plans{display:grid;gap:1rem;grid-template-columns:1fr}
+@media(min-width:860px){.plans{grid-template-columns:repeat(3,1fr)}}
+.plan{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.5rem;display:flex;flex-direction:column;gap:.7rem;position:relative}
+.plan.hl{border-color:var(--indigo);box-shadow:0 14px 40px rgba(79,70,229,.14)}
+.plan .tag2{position:absolute;top:-.7rem;inset-inline-start:1.1rem;background:var(--mint-2);color:#04321F;font-size:.68rem;font-weight:700;border-radius:999px;padding:.15rem .6rem}
+.plan h3{font-size:1.02rem}
+.plan .price{font-family:var(--f-display);font-size:1.8rem;font-weight:700;font-variant-numeric:tabular-nums}
+.plan .price small{font-family:var(--f-body);font-size:.76rem;font-weight:400;color:var(--muted)}
+.plan ul{margin:0;padding-inline-start:1.05rem;display:grid;gap:.35rem;font-size:.86rem;color:var(--muted)}
+.plan .btn{margin-top:auto;width:100%}
+.steps{display:grid;gap:1rem;grid-template-columns:1fr}
+@media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--soft);border-radius:14px;padding:1.35rem}
+.step b{font-family:var(--f-display);color:var(--indigo);font-size:.8rem;letter-spacing:.1em}
+.step h3{font-size:.98rem;margin:.35rem 0 .3rem}
+.step p{color:var(--muted);font-size:.87rem}
+details{border-bottom:1px solid var(--line);padding:.9rem 0}
+summary{cursor:pointer;font-weight:700;font-size:.94rem;list-style:none;display:flex;justify-content:space-between;gap:1rem;min-height:32px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--indigo);font-size:1.15rem}
+details[open] summary:after{content:"–"}
+details p{color:var(--muted);font-size:.89rem;margin-top:.5rem;max-width:70ch}
+.cta{background:linear-gradient(140deg,#4F46E5,#312A9E);color:#fff;border-radius:20px;padding:clamp(1.5rem,4vw,2.4rem);display:grid;gap:1rem}
+@media(min-width:800px){.cta{grid-template-columns:1.3fr auto;align-items:center}}
+.cta h2{font-size:clamp(1.4rem,3.4vw,2rem)}
+.cta p{color:#C9C6F0;font-size:.92rem;margin-top:.4rem}
+.cta .btn{background:var(--mint);color:#04321F}
+footer{padding:2.2rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+footer b{color:var(--ink)}
+.motion-ready [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.motion-ready [data-reveal].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.motion-ready [data-reveal]{opacity:1;transform:none;transition:none}}
+:focus-visible{outline:2px solid var(--indigo);outline-offset:3px}
 </style>
 </head>
 <body>
-<div class="hero">
-<div class="badge">تعليم</div>
-<h1>Nuboogh Tutor</h1>
-<p>نبوغ دروس خصوصية ومواد</p>
-<div class="status"><span class="dot"></span> Coming Soon</div>
-</div>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#main"><i>ن</i> نبوغ</a>
+    <nav aria-label="أقسام"><ul>
+      <li><a href="#how">إزاي بيشتغل</a></li>
+      <li><a href="#roles">للطالب والمدرّس</a></li>
+      <li><a href="#plans">الأسعار</a></li>
+      <li><a href="#faq">أسئلة</a></li>
+    </ul></nav>
+    <div class="right">
+      <a class="btn line" href="#plans">دخول</a>
+      <a class="btn primary" href="#cta">حمّل التطبيق</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">● دروس خصوصية بترتيب</span>
+        <h1>اختار المدرّس بالسعر والمستوى، <span>وادفع من التطبيق</span></h1>
+        <p>نبوغ بيوريك المدرّسين المتاحين لمادتك ومرحلتك، بتقييمات حقيقية من طلاب سابقين. الحصة بتتحجز وتتدفع أونلاين، وتقريرها بيوصل لولي الأمر.</p>
+        <div class="acts">
+          <a class="btn primary" href="#cta">جرّب التطبيق</a>
+          <a class="btn line" href="#how">إزاي بيشتغل</a>
+        </div>
+        <p class="micro">أول حصة مضمونة · استرجاع لو المدرّس مش مناسب · دعم على واتساب</p>
+      </div>
+      <div class="phone" data-reveal aria-hidden="true">
+        <div class="screen">
+          <div class="scr-head">
+            <div class="sm">نبوغ · رياضيات · الصف الثالث الثانوي</div>
+            <h4>6 مدرّسين متاحين</h4>
+            <div class="card"><div><span>الحصة القادمة</span><b>الأحد 5:00 م</b></div><div style="text-align:left"><span>المتبقي</span><b>3 حصص</b></div></div>
+          </div>
+          <div class="scr-body">
+            <div class="tutor"><span class="av">أس</span><div><b>أ. سامي عبد الله</b><span>تفاضل وتكامل · 4.8</span></div><em>180 ج</em></div>
+            <div class="tutor"><span class="av">من</span><div><b>أ. منى رشاد</b><span>جبر وهندسة · 4.7</span></div><em>160 ج</em></div>
+            <div class="tutor"><span class="av">كر</span><div><b>أ. كريم فؤاد</b><span>مراجعة نهائية · 4.9</span></div><em>200 ج</em></div>
+            <div class="tutor"><span class="av">هد</span><div><b>أ. هدى سمير</b><span>إحصاء · 4.6</span></div><em>150 ج</em></div>
+          </div>
+          <div class="tabbar"><span class="on">⌂<br>الرئيسية</span><span>⌕<br>ابحث</span><span>◷<br>حصصي</span><span>☺<br>حسابي</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="head" data-reveal><h2>ثلاث خطوات للحصة</h2><p>من غير مكالمات ولا «هسأل وأرد عليك».</p></div>
+      <div class="steps">
+        <div class="step" data-reveal><b>01</b><h3>حدد المادة والمستوى</h3><p>اختار المادة والمرحلة، وشوف المدرّسين المتاحين وسعر الحصة.</p></div>
+        <div class="step" data-reveal><b>02</b><h3>احجز وادفع</h3><p>اختار ميعاد من تقويم المدرّس، وادفع بالكارت أو المحفظة.</p></div>
+        <div class="step" data-reveal><b>03</b><h3>احضر واستلم التقرير</h3><p>الحصة أونلاين أو في بيت المدرّس، والتقرير بيوصل لولي الأمر بعدها.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roles" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="head" data-reveal><h2>ثلاث شاشات، ثلاث احتياجات</h2><p>كل طرف بيشوف اللي يهمه، ومفيش بيانات زيادة.</p></div>
+      <div class="roles">
+        <article class="role" data-reveal>
+          <span class="tag">للطالب</span>
+          <h3>حصة في دقيقتين</h3>
+          <ul><li>مدرّسين متاحين بنفس المادة</li><li>سعر ومدة وتقييم قبل الحجز</li><li>إعادة الحجز مع نفس المدرّس</li><li>ملاحظات الحصة محفوظة</li></ul>
+        </article>
+        <article class="role" data-reveal>
+          <span class="tag">لولي الأمر</span>
+          <h3>تعرف بيحصل إيه</h3>
+          <ul><li>تقرير بعد كل حصة</li><li>حضور وغياب ومواعيد</li><li>سجل المدفوعات</li><li>تنبيه قبل الحصة بساعة</li></ul>
+        </article>
+        <article class="role" data-reveal>
+          <span class="tag">للمدرّس</span>
+          <h3>وقتك وتحصيلك</h3>
+          <ul><li>تقويم تختار منه مواعيدك</li><li>تحصيل تلقائي بعد الحصة</li><li>تقييمات ومراجعة</li><li>تقرير شهري بالدخل</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans">
+    <div class="wrap">
+      <div class="head" data-reveal><h2>الأسعار</h2><p>الطالب بيدفع سعر الحصة فقط. الاشتراك على المدرّس لو عايز مميزات إضافية.</p></div>
+      <div class="plans">
+        <article class="plan" data-reveal>
+          <h3>طالب</h3>
+          <div class="price">0 <small>ج.م / مجانًا</small></div>
+          <ul><li>حجز غير محدود</li><li>دفع أونلاين</li><li>تقارير الحصص</li></ul>
+          <a class="btn line" href="#cta">حمّل التطبيق</a>
+        </article>
+        <article class="plan hl" data-reveal>
+          <span class="tag2">للمدرّس</span>
+          <h3>مدرّس</h3>
+          <div class="price">18% <small>من كل حصة</small></div>
+          <ul><li>ظهور في نتائج البحث</li><li>تحصيل تلقائي</li><li>تقويم ومواعيد</li><li>تقييمات موثقة</li></ul>
+          <a class="btn primary" href="#cta">سجّل كمدرّس</a>
+        </article>
+        <article class="plan" data-reveal>
+          <h3>سنتر</h3>
+          <div class="price">1,490 <small>ج.م / شهر</small></div>
+          <ul><li>حتى 10 مدرّسين</li><li>تقارير لكل مدرّس</li><li>حساب لولي الأمر</li><li>دعم أولوية</li></ul>
+          <a class="btn line" href="#cta">كلّم المبيعات</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="grid3">
+        <div class="feat" data-reveal><div class="ic">★</div><h3>تقييمات موثقة</h3><p>التقييم بيتفتح بعد الحصة فقط، ومن طالب دفع فعلاً.</p></div>
+        <div class="feat" data-reveal><div class="ic">◷</div><h3>تنبيه قبل الحصة</h3><p>تنبيه للطالب وولي الأمر بساعة، مع لينك الحصة الأونلاين.</p></div>
+        <div class="feat" data-reveal><div class="ic">↺</div><h3>ضمان أول حصة</h3><p>لو المدرّس مش مناسب، استرجاع كامل خلال 24 ساعة من الحصة الأولى.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap" style="max-width:840px">
+      <div class="head" data-reveal><h2>أسئلة</h2></div>
+      <details data-reveal><summary>الحصص أونلاين ولا في البيت؟</summary><p>الاتنين. كل مدرّس بيحدد طريقته، وده بيبان في ملفه قبل الحجز.</p></details>
+      <details data-reveal><summary>إزاي أتأكد إن المدرّس كويس؟</summary><p>تقييمات موثقة من طلاب دفعوا وحضروا، وعدد الحصص اللي اتعملت على التطبيق.</p></details>
+      <details data-reveal><summary>الدفع إزاي؟</summary><p>فيزا أو ماستركارد أو محفظة إلكترونية. الفلوس بتتحجز لحد ما الحصة تخلص، وبعدها بتتحول للمدرّس.</p></details>
+      <details data-reveal><summary>لو الحصة اتلغت؟</summary><p>لو المدرّس لغى، المبلغ بيرجع كامل. لو الطالب لغى قبل 6 ساعات، بيرجع 100%، وبعد كده 50%.</p></details>
+    </div>
+  </section>
+
+  <section id="cta">
+    <div class="wrap">
+      <div class="cta" data-reveal>
+        <div><h2>ابدأ بأول حصة</h2><p>التطبيق مجاني للطالب، وبتدفع سعر الحصة بس. أول حصة مضمونة بالاسترجاع.</p></div>
+        <a class="btn" href="#main">حمّل نبوغ</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div><b>نبوغ</b> · تطبيق دروس خصوصية · القاهرة</div>
+    <div>نموذج توضيحي من Nexora · الأسعار للعرض فقط</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('motion-ready');
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -10% 0px',threshold:0});
+  document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el);});
+})();
+</script>
 </body>
 </html>
